@@ -1,31 +1,27 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { EmpresaModule } from './empresa/empresa.module';
 import './polyfills'
+import { typeOrmConfigOptions } from './data-source';
 
 
 @Module({
   imports: [
+    EmpresaModule,
     ConfigModule.forRoot({ isGlobal: true }), 
-    TypeOrmModule.forRootAsync({
-      // 1. Le decimos que espere al ConfigModule
-      imports: [ConfigModule], 
-      // 2. Inyectamos el servicio de configuración
-      inject: [ConfigService],
+      TypeOrmModule.forRootAsync({
+        // 1. Le decimos que espere al ConfigModule
+        imports: [ConfigModule], 
+        // 2. Inyectamos el servicio de configuración
+        inject: [ConfigService],
 
-      useFactory: (configService: ConfigService) => ({
-        type: 'mssql',
-        host: configService.get<string>('DB_HOST'),
-        port: +configService.get<number>('DB_PORT'),
-        username: configService.get<string>('DB_USER'),
-        password: configService.get<string>('DB_PASSWORD'),
-        database: configService.get<string>('DB_NAME'),
-        synchronize: false,
-        extra: {
-          trustServerCertificate: true
-        },
-      }),
-    }),
+        useFactory: (configService: ConfigService) => ({
+          ...typeOrmConfigOptions
+        //  , host: ConfigService.get<string>('DB_HOST') - para sobreescribir algún valor de la config inicial en data-source
+        })
+      })
+    , 
   ],
 })
 

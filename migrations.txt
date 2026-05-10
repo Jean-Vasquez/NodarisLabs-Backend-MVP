@@ -1,0 +1,15 @@
+===========Para generar migraciones===========
+
+
+En el package.json se han agregado unos comandos para poder generar las migraciones de una manera más corta:
+
+Crear archivo de migración:
+npm run mig:gen --name=NombreDeMiCambio
+
+
+Cambia la base de datos(elimina columnas, borra tablas, añade columnas, crea tablas). Lee los archivos que están en src/migrations y los ejecuta:
+npm run mig:run
+
+
+Revierte los cambios del run(Solo recupera la tabla, vuelve a agregar la columna, pero en el run si se ha hecho drop o delete, esa información ya se ha perdido)
+npm run mig:revert

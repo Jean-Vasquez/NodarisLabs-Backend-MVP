@@ -1,28 +1,23 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { TypeOrmModule } from '@nestjs/typeorm';
-import { EmpresaModule } from './empresa/empresa.module';
-import './polyfills'
-import { typeOrmConfigOptions } from './data-source';
-
+import { MongooseModule } from '@nestjs/mongoose';
+import { EmpresaModule } from 'src/modules/empresa/empresa.module';
 
 @Module({
   imports: [
     EmpresaModule,
-    ConfigModule.forRoot({ isGlobal: true }), 
-      TypeOrmModule.forRootAsync({
-        // 1. Le decimos que espere al ConfigModule
-        imports: [ConfigModule], 
-        // 2. Inyectamos el servicio de configuración
-        inject: [ConfigService],
-
-        useFactory: (configService: ConfigService) => ({
-          ...typeOrmConfigOptions
-        //  , host: ConfigService.get<string>('DB_HOST') - para sobreescribir algún valor de la config inicial en data-source
-        })
-      })
-    , 
+    ConfigModule.forRoot({
+      isGlobal: true, // Hace que las variables estén disponibles en todo el proyecto
+    }),
+    MongooseModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: async (configService: ConfigService) => ({
+        uri: configService.get<string>('MONGO_URI'),
+      }),
+    }),
   ],
+  
 })
 
 

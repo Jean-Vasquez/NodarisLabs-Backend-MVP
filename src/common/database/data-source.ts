@@ -12,7 +12,7 @@ export const typeOrmConfigOptions: DataSourceOptions = {
   database: process.env.DB_NAME,
   synchronize: false,
   entities: [__dirname + '/**/*.entity{.ts,.js}'],
-  migrations: [__dirname + '/migrations/*{.ts,.js}'],
+  migrations: [__dirname + 'common/database/migrations/*{.ts,.js}'],
   extra: {
     trustServerCertificate: true,
   },

@@ -1,15 +1,21 @@
 import { Module } from '@nestjs/common';
 import { EmpresaService } from './empresa.service';
 import { EmpresaController } from './empresa.controller';
-import { TypeOrmModule } from '@nestjs/typeorm';
-import { Empresa } from './entities/empresa.entity';
+import { MongooseModule } from '@nestjs/mongoose';
+import { Empresa, EmpresaSchema } from './entities/empresa.entity';
+
+
 
 @Module({
   controllers: [EmpresaController],
   providers: [EmpresaService],
   imports : [
-    TypeOrmModule.forFeature([Empresa])
-
+    MongooseModule.forFeature([
+      {
+        name: Empresa.name,
+        schema: EmpresaSchema,
+      }
+    ])
   ]
 })
 export class EmpresaModule {}
